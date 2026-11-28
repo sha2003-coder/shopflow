@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopFlow - Startup Error</title>
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-card: #1e293b;
+      --accent-primary: #6366f1;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --error: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    .container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 540px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: #f87171;
+    }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #fca5a5;
+      margin: 1.25rem 0;
+      word-break: break-all;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .tips {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .tips ul {
+      margin-left: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #4f46e5;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">⚠️</div>
+    <h1>ShopFlow Backend Failed to Start</h1>
+
+    <div id="errorDetails" class="error-box">
+      Unable to reach local ShopFlow backend service on port 5000.
+    </div>
+
+    <div class="tips">
+      <strong>Troubleshooting Tips:</strong>
+      <ul>
+        <li>Check if another application is using port 5000 or the configured port.</li>
+        <li>Ensure your internet connection is active so Firebase can authenticate.</li>
+        <li>Verify that your <code>serviceAccountKey.json</code> credentials are valid.</li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="reconfigureBtn" class="btn btn-secondary">Reconfigure Credentials</button>
+      <button type="button" id="retryBtn" class="btn btn-primary">Retry Startup</button>
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const err = urlParams.get('error');
+    if (err) {
+      document.getElementById('errorDetails').textContent = decodeURIComponent(err);
+    }
+
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      if (window.desktopAPI) {
+        window.desktopAPI.retryStartup();
+      } else {
+        window.location.reload();
+      }
+    });
+
+    document.getElementById('reconfigureBtn').addEventListener('click', () => {
+      window.location.href = 'setup-credentials.html';
+    });
+  </script>
+</body>
+</html>

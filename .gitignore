@@ -31,6 +31,7 @@ client/dist/
 dist-ssr/
 build/
 */dist/
+dist-electron/
 
 # Logs
 logs/

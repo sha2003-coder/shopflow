@@ -6,6 +6,12 @@
  */
 
 export function resolveApiBaseUrl() {
+  // Check if running inside ShopFlow Desktop (Electron) environment
+  if (typeof window !== 'undefined' && window.__SHOPFLOW_API_URL__) {
+    const cleanUrl = window.__SHOPFLOW_API_URL__.trim().replace(/\/+$/, '');
+    return cleanUrl.endsWith('/api') ? cleanUrl : `${cleanUrl}/api`;
+  }
+
   const envUrl = import.meta.env.VITE_API_URL;
   if (!envUrl || typeof envUrl !== 'string' || !envUrl.trim()) {
     return 'http://localhost:5000/api';

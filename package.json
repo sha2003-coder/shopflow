@@ -1,0 +1,82 @@
+{
+  "name": "shopflow-desktop",
+  "version": "1.0.0",
+  "description": "ShopFlow - Retail Shop Management and POS Desktop Application",
+  "main": "desktop/main.js",
+  "author": "ShopFlow",
+  "scripts": {
+    "build": "npm --prefix client run build",
+    "desktop:dev": "concurrently -k -p \"[{name}]\" -n \"SERVER,CLIENT,ELECTRON\" -c \"cyan,magenta,green\" \"npm --prefix server run dev\" \"npm --prefix client run dev\" \"wait-on -t 30000 http://localhost:5173 && electron .\"",
+    "desktop:build": "npm run build && electron-builder --dir",
+    "desktop:dist": "npm run build && electron-builder",
+    "server:start": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev",
+    "client:dev": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.shopflow.pos",
+    "productName": "ShopFlow",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "desktop/**/*",
+      "client/dist/**/*",
+      "server/**/*",
+      "!server/.env*",
+      "!server/serviceAccountKey.json",
+      "!server/*serviceAccount*.json",
+      "!server/test_*.mjs",
+      "!server/node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "!node_modules/**",
+          "!.env*",
+          "!serviceAccountKey.json",
+          "!*serviceAccount*.json",
+          "!test_*.mjs"
+        ]
+      },
+      {
+        "from": "server/node_modules",
+        "to": "server/node_modules"
+      },
+      {
+        "from": "client/dist",
+        "to": "client/dist"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "desktop/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ShopFlow",
+      "uninstallDisplayName": "ShopFlow POS",
+      "artifactName": "ShopFlow-Setup.${ext}"
+    }
+  }
+}

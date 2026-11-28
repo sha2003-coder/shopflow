@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
@@ -34,8 +34,11 @@ function ShopSetupGuard({ children }) {
  * Root Application Router & Authentication Context Scaffolding
  */
 export default function App() {
+  const isDesktop = typeof window !== 'undefined' && Boolean(window.desktopAPI?.isElectron || window.navigator?.userAgent?.includes('Electron'));
+  const RouterComponent = isDesktop ? HashRouter : BrowserRouter;
+
   return (
-    <BrowserRouter>
+    <RouterComponent>
       <AuthProvider>
         <MainLayout>
           <Routes>
@@ -133,6 +136,6 @@ export default function App() {
           </Routes>
         </MainLayout>
       </AuthProvider>
-    </BrowserRouter>
+    </RouterComponent>
   );
 }
